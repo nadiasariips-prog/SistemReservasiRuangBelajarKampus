@@ -109,4 +109,35 @@ public class PenyimpananReservasi {
             System.out.println("File log belum tersedia.");
         }
     }
+    
+        public static String bacaLogKeString() {
+
+            StringBuilder riwayat = new StringBuilder();
+
+            File file = new File("log_reservasi.txt");
+
+            if (!file.exists()) {
+                return "Belum ada riwayat aktivitas.";
+            }
+
+            try {
+                Scanner pembaca = new Scanner(file);
+
+                while (pembaca.hasNextLine()) {
+                    riwayat.append(pembaca.nextLine())
+                           .append("\n");
+                }
+
+                pembaca.close();
+
+            } catch (FileNotFoundException e) {
+                return "Gagal membaca file log: " + e.getMessage();
+            }
+
+            if (riwayat.length() == 0) {
+                return "Belum ada riwayat aktivitas.";
+            }
+
+            return riwayat.toString();
+        }
 }
